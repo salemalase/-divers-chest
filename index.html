@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Diver's Chest — group conditional payments on Stellar testnet</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand">🤿 <strong>Diver's Chest</strong> <span class="tag">Stellar TESTNET demo — no real money</span></div>
+  <button id="langBtn" type="button">العربية</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 data-i18n="title">A group chest that only opens by majority</h1>
+    <p data-i18n="subtitle">Families, teams and clubs pool XLM toward a goal. The chest account's master key is disabled and every member is a signer, so Stellar itself enforces the rule: funds move only when a majority sign — to the beneficiary if the goal is met, or back to contributors after the deadline if it is not.</p>
+  </section>
+
+  <section class="card" id="setupCard">
+    <h2 data-i18n="create">1 · Create a chest</h2>
+    <label><span data-i18n="goal">Goal (testnet XLM)</span><input id="goal" type="number" value="100" min="1" /></label>
+    <label><span data-i18n="deadline">Deadline (minutes from now)</span><input id="deadlineMin" type="number" value="10" min="1" /></label>
+    <label><span data-i18n="members">Members</span>
+      <select id="memberCount"><option>3</option><option>4</option><option>5</option></select></label>
+    <button id="createBtn" class="primary" type="button" data-i18n="createBtn">Create chest + demo members (free, Friendbot)</button>
+    <p class="hint" data-i18n="createHint">Demo member keys are generated in your browser and stored locally. Testnet only — never use them with real funds.</p>
+  </section>
+
+  <section class="card hidden" id="dashCard">
+    <h2 data-i18n="dash">2 · Live chest dashboard (read from Horizon testnet)</h2>
+    <div class="grid">
+      <div><span class="k" data-i18n="status">Status</span><strong id="status">—</strong></div>
+      <div><span class="k" data-i18n="raised">Raised / goal</span><strong id="raised">—</strong></div>
+      <div><span class="k" data-i18n="threshold">Majority needed</span><strong id="threshold">—</strong></div>
+      <div><span class="k" data-i18n="timeLeft">Time to deadline</span><strong id="timeLeft">—</strong></div>
+    </div>
+    <div class="bar"><div id="barFill"></div></div>
+    <p class="mono" id="chestAddr"></p>
+    <h3 data-i18n="contributions">Contributions on-chain</h3>
+    <ul id="contribList" class="list"></ul>
+    <h3 data-i18n="payouts">Payouts / refunds on-chain</h3>
+    <ul id="payoutList" class="list"></ul>
+    <button id="refreshBtn" type="button" data-i18n="refresh">↻ Refresh from chain</button>
+  </section>
+
+  <section class="card hidden" id="actCard">
+    <h2 data-i18n="act">3 · Contribute &amp; approve</h2>
+    <div id="memberRows"></div>
+    <hr />
+    <label><span data-i18n="beneficiary">Beneficiary account (testnet)</span><input id="beneficiary" class="mono" /></label>
+    <div class="row">
+      <button id="payoutBtn" class="primary" type="button" data-i18n="payoutBtn">Majority payout to beneficiary</button>
+      <button id="refundBtn" type="button" data-i18n="refundBtn">Deadline refund to contributors</button>
+    </div>
+    <p class="hint" data-i18n="actHint">Tick “approve” for each member who agrees. With fewer than a majority the Stellar network itself rejects the transaction — try it.</p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="log">Activity</h2>
+    <ul id="log" class="list mono"></ul>
+  </section>
+</main>
+
+<footer><span data-i18n="footer">Built for Stellar Hacks: Full Orbit · testnet only · open source</span></footer>
+<script src="bundle.js"></script>
+</body>
+</html>

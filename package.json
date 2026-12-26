@@ -1,0 +1,23 @@
+{
+  "name": "divers-chest",
+  "version": "1.0.0",
+  "description": "Group conditional payments on Stellar testnet: majority multisig payout or deadline refund",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --outfile=bundle.js",
+    "test": "node --test test/core.test.js",
+    "e2e": "node scripts/e2e-testnet.mjs",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "esbuild": "^0.28.2"
+  },
+  "type": "module"
+}
